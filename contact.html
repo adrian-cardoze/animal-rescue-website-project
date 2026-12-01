@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <!-- Logo & Nav -->
+        <section id="logo-&-nav">
+            <!-- Logo -->
+                <img src="media/rescue-logo_c.png" alt="Twin Cities Animal Rescue Logo">
+
+                <!-- Nav -->
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+        </section>
+    </header>
+    <!-- Main   -->
+    <main>
+        <!-- Hero -->
+        <section id="hero">
+            <h1>Contact</h1>
+            <p>Have any questions or looking to apply for any of our services? Fill out the form below.</p>
+        </section>
+
+        <!-- Volunteer or foster interest form -->
+        <section aria-labelledby="form-heading">
+            <figure>
+                <img src="media/rescue-volunteer_c.png" alt="A shelter volunteer in a white t-shirt kneels outdoors while holding the paw of a smiling, fluffy brown dog">
+                <figcaption>Our dedicated Twin Cities volunteers are ready to welcome you and help you find your next foster or forever pet.</figcaption>
+            </figure>
+
+            <h2 id="form-heading">Connect With Twin Cities Animal Rescue</h2>
+            <p>Whether you're ready to foster, looking to volunteer, or simply have a question about adoption or partnerships, we’d love to hear from you. Our team responds within 48 hours.</p>
+            
+            <!-- Contact Information -->
+            <form action="/submit-contact" method="POST">
+                <fieldset>
+                    <legend>Your Contact Information</legend>
+                    
+                    <div>
+                    <label for="full-name">Full Name <span aria-hidden="true">*</span></label>
+                    <input type="text" id="full-name" name="full_name" required minlength="2" pattern="[A-Za-z\s\-]+" title="Please enter your full name using letters only." placeholder="Alex Taylor">
+                    </div>
+
+                    <div>
+                    <label for="email">Email Address <span aria-hidden="true">*</span></label>
+                    <input type="email" id="email" name="email" required placeholder="info@example.com">
+                    </div>
+
+                    <div>
+                    <label for="phone">Phone Number (Format: 555-555-5555)</label>
+                    <input type="tel" id="phone" name="phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Please use the format: 555-555-5555" placeholder="555-555-5555">
+                    </div>
+
+                    <div>
+                    <label for="city">City / Neighborhood (Twin Cities Metro)</label>
+                    <input type="text" id="city" name="city" minlength="2" placeholder="e.g., Minneapolis, St. Paul, Bloomington">
+                    </div>
+                </fieldset>
+
+                <!-- Reason for Reaching Out -->
+                <fieldset>
+                    <legend>How Can We Help You Today?</legend>
+                    
+                    <div>
+                    <input type="checkbox" id="interest-adopt" name="interest[]" value="adopt">
+                    <label for="interest-adopt"><strong>Adopting:</strong> Inquire about adopting a pet or meeting available animals.</label>
+                    </div>
+
+                    <div>
+                    <input type="checkbox" id="interest-foster" name="interest[]" value="foster">
+                    <label for="interest-foster"><strong>Fostering:</strong> Provide a temporary, loving home for a pet in need.</label>
+                    </div>
+
+                    <div>
+                    <input type="checkbox" id="interest-volunteer" name="interest[]" value="volunteer">
+                    <label for="interest-volunteer"><strong>Volunteering:</strong> Assist with events, transport, animal care, or admin.</label>
+                    </div>
+
+                    <div>
+                    <input type="checkbox" id="interest-question" name="interest[]" value="question">
+                    <label for="interest-question"><strong>General Question:</strong> Ask about adoptions, donations, or community partnerships.</label>
+                    </div>
+                </fieldset>
+
+                <!-- Your Message / Question -->
+                <fieldset>
+                    <legend>Your Question or Message</legend>
+
+                    <div>
+                    <label for="inquiry-topic">Topic (if asking a question)</label>
+                    <select id="inquiry-topic" name="inquiry_topic">
+                        <option value="foster-volunteer">Foster / Volunteer Inquiry</option>
+                        <option value="adoption">Adoption Question</option>
+                        <option value="donations">Donations &amp; Sponsorships</option>
+                        <option value="partnership">Community Partnership</option>
+                        <option value="other">Other General Question</option>
+                    </select>
+                    </div>
+
+                    <div>
+                    <label for="message">Message or Question <span aria-hidden="true">*</span></label>
+                    <textarea id="message" name="message" rows="5" required minlength="10" placeholder="Write your question here—or if you're interested in fostering/volunteering, tell us a little about your home, availability, and pet experience!"></textarea>
+                    </div>
+                </fieldset>
+
+                <!-- Volunteer & Foster Specifics (Optional) -->
+                <fieldset>
+                    <legend>Volunteer &amp; Foster Preferences (Optional)</legend>
+
+                    <div>
+                    <label for="animal-type">Which animals are you most interested in working with?</label>
+                    <select id="animal-type" name="animal_type">
+                        <option value="not-applicable">Not applicable / No preference</option>
+                        <option value="dogs">Dogs &amp; Puppies</option>
+                        <option value="cats">Cats &amp; Kittens</option>
+                        <option value="small-animals">Small Animals (Rabbits, Guinea Pigs, etc.)</option>
+                    </select>
+                    </div>
+
+                    <div>
+                    <label for="availability">General Availability</label>
+                    <input type="text" id="availability" name="availability" placeholder="e.g., Weekends, weekday evenings, flexible">
+                    </div>
+                </fieldset>
+
+                <!-- Submit Button -->
+                <div>
+                    <button type="submit">Send Message &amp; Connect</button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Service area -->
+        <section id="service-area-hours">
+            <h2>Service Area &amp; Office Hours</h2>
+            <h3>Service Area</h3>
+            <p>We serve adopters, fosters, and pets across the 7-county Twin Cities metro area (Hennepin, Ramsey, Dakota, Anoka, Washington, Scott, and Carver counties).</p>
+        
+        <!-- Office hours -->
+            <h3>Office Hours</h3>
+            <ul>
+                <li><strong>Monday – Friday:</strong> 10:00 AM – 6:00 PM</li>
+                <li><strong>Saturday:</strong> 9:00 AM – 4:00 PM</li>
+                <li><strong>Sunday:</strong> Closed (Scheduled Foster &amp; Adoption Appointments Only)</li>
+            </ul>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer>
+        <!-- Sight Name -->
+        <div>
+            <img src="media/rescue-logo_c.png" alt="Twin Cities Animal Rescue Logo">
+            <h3>Twin Cities Animal Rescue</h3>
+            <p>Every animal deserves a loving home</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+            <h4>Contact Us</h4>
+            <address>
+                <p>Street Address, City, State, ZIP</p>
+                <p>Email: <a href="mailto:info@example.com">info@example.com</a></p>
+                <p>Phone: <a href="tel:+15555555555">(555) 555-5555</a></p>
+            </address>
+        </div>
+
+        <!-- Copyright -->
+        <div>
+            <p>&copy; 2026 Twin Cities Animal Rescue. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
