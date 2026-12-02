@@ -1188,6 +1188,32 @@ main:has(#service-area-hours) {
   padding-bottom: 0;
 }
 
+/* UNIFIED CARD CONTENT */
+/* Stack the bold lead-in title cleanly above the description in every card */
+#adoption-process ol li strong,
+#foster-program ul li strong,
+#volunteer-role ul li strong,
+#core-values ul li strong,
+#partner-acknowledgments ul li strong,
+#service-area-hours ul li strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: var(--primary-teal);
+  margin-bottom: 0.4rem;
+}
+
+/* Center card content vertically & horizontally on Services, About & Contact */
+#core-values ul li,
+#partner-acknowledgments ul li,
+#service-area-hours ul li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+}
+
 /* RESPONSIVE MEDIA (Tablets & Desktops 768px and up) */
 @media (min-width: 768px) {
   /* Horizontal Header Navigation */
@@ -1500,4 +1526,33 @@ main:has(#service-area-hours) {
   font-size: 1.05rem;
   margin-bottom: 0.35rem;
 }
+
+/* Center content inside Services cards on desktop (where badges move to the top) */
+  #adoption-process ol li,
+  #foster-program ul li,
+  #volunteer-role ul li {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 3.15rem 1.25rem 1.35rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Keep description text aligned even when a card title wraps onto 2 lines */
+  #volunteer-role ul li strong {
+    min-height: 2.6em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Equal-width Office Hours cards on Contact page */
+  #service-area-hours ul li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
 }
