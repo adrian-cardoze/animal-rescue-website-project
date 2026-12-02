@@ -149,7 +149,7 @@ nav a:focus {
 main {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 1.5rem 1rem;
+  padding: 0 1rem 1.5rem 1rem;
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -323,9 +323,301 @@ figcaption {
   color: var(--text-charcoal);
 }
 
+/* SERVICE PAGE FULL-VIEWPORT SECTIONS */
+
+/* Full-Bleed Breakout Helper for Services Sections */
+#hero.services-hero,
+#adoption-process,
+.pet-spotlight,
+#foster-program,
+#volunteer-role {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+}
+
+/* Only snap to full-screen stops (Header handles Screen 1) */
+.pet-spotlight,
+#foster-program,
+#volunteer-role {
+    scroll-snap-align: start;
+}
+/* 1. Services Hero Banner (Compact & Flush Below Navbar) */
+#hero.services-hero {
+  margin-top: 0;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#hero.services-hero h1 {
+  font-size: 1.75rem;
+  margin-top: 0;
+  margin-bottom: 0.25rem;
+}
+
+#hero.services-hero p {
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+/* 2. Adoption Process (Fits Completely Above the Fold With Nav & Hero) */
+#adoption-process {
+  margin-top: -2rem; /* Pulls flush against the bottom of the hero */
+  min-height: calc(100vh - 220px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1.25rem 1.25rem;
+}
+
+#adoption-process h2 {
+  margin-bottom: 0.5rem;
+}
+
+#adoption-process p {
+  max-width: 720px;
+  margin: 0 auto 0.85rem auto;
+}
+
+/* 1. Adoption Process Step Cards */
+#adoption-process ol {
+  list-style: none;
+  counter-reset: step-counter;
+  padding: 0;
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto 1.25rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#adoption-process ol li {
+  counter-increment: step-counter;
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--primary-teal);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.25rem 1.25rem 3.5rem;
+  margin-bottom: 0;
+  text-align: left;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#adoption-process ol li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+#adoption-process ol li::before {
+  content: counter(step-counter);
+  position: absolute;
+  left: 1rem;
+  top: 1.25rem;
+  width: 1.85rem;
+  height: 1.85rem;
+  background-color: var(--primary-teal);
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 2. Foster & Volunteer Benefit Cards */
+#foster-program ul,
+#volunteer-role ul {
+  list-style: none;
+  padding: 0;
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto 1.5rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#foster-program ul li,
+#volunteer-role ul li {
+  position: relative;
+  background-color: var(--white);
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--accent-orange);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.25rem 1.25rem 2.75rem;
+  margin-bottom: 0;
+  text-align: left;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Keep Foster cards cream so they pop against the white Foster section */
+#foster-program ul li {
+  background-color: var(--bg-cream);
+}
+
+#foster-program ul li:hover,
+#volunteer-role ul li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+#foster-program ul li::before,
+#volunteer-role ul li::before {
+  content: "✓";
+  position: absolute;
+  left: 1rem;
+  top: 1.15rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  background-color: rgba(217, 107, 39, 0.14);
+  color: var(--accent-orange);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 3. Pet Spotlight, Foster Program & Volunteer Role (Each = 100vh Full Screen) */
+.pet-spotlight,
+#foster-program,
+#volunteer-role {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.pet-spotlight,
+#volunteer-role {
+  background-color: var(--bg-cream);
+}
+
+#foster-program {
+  background-color: var(--white);
+}
+
+.pet-spotlight p,
+#foster-program p,
+#volunteer-role p {
+  max-width: 68ch;
+  margin: 0 auto 1.25rem auto;
+}
+
+/* Professional Styled Bullet Cards for Foster & Volunteer Lists */
+#foster-program ul,
+#volunteer-role ul {
+  list-style: none;
+  padding: 0;
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto 1.5rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+#foster-program ul li,
+#volunteer-role ul li {
+  position: relative;
+  background-color: var(--white);
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--accent-orange);
+  border-radius: var(--radius);
+  padding: 0.85rem 1.15rem 0.85rem 2.25rem;
+  margin-bottom: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Give Foster list items subtle cream cards so they stand out on the white section */
+#foster-program ul li {
+  background-color: var(--bg-cream);
+}
+
+#foster-program ul li::before,
+#volunteer-role ul li::before {
+  content: "✓";
+  position: absolute;
+  left: 0.85rem;
+  top: 0.85rem;
+  color: var(--accent-orange);
+  font-weight: 700;
+}
+
+/* Uncropped, Natural-Proportion Photos */
+.pet-spotlight figure {
+  max-width: 500px;
+  width: 100%;
+  background-color: var(--white);
+}
+
+.pet-spotlight figure img {
+  max-height: 360px;
+  width: auto;
+  height: auto;
+  margin: 0 auto 0.75rem auto;
+}
+
+#foster-program picture,
+#volunteer-role picture {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+#foster-program picture img,
+#volunteer-role picture img {
+  width: auto;
+  max-width: 100%;
+  max-height: 360px;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+/* Center all CTA buttons */
+#adoption-process .btn,
+#foster-program .btn,
+#volunteer-role .btn {
+  display: inline-block;
+  margin: 0.25rem auto 0 auto;
+}
+
+/* Keep Volunteer section full-screen before the footer */
+#volunteer-role {
+  margin-bottom: 0;
+}
+
+main:has(#volunteer-role) {
+  padding-bottom: 0;
+}
+
 /* Services Page Images */
 #foster-program picture img,
-#volenteer-role picture img {
+#volunteer-role picture img {
   margin-bottom: 1.25rem;
   max-height: 360px;
   object-fit: cover;
@@ -493,6 +785,65 @@ footer address {
     font-size: 1.15rem;
   }
 
+  /* Services Page Desktop Full-Screen Proportions */
+  #hero.services-hero {
+    min-height: 105px;
+    padding: 1rem 2rem;
+  }
+
+  #hero.services-hero h1 {
+    font-size: 2rem;
+  }
+
+  #adoption-process {
+    min-height: calc(100vh - 190px);
+    padding: 1.5rem 2rem;
+  }
+
+  .pet-spotlight,
+  #foster-program,
+  #volunteer-role {
+    min-height: 100vh;
+    padding: 2.5rem 2rem;
+  }
+
+  #foster-program picture img,
+  #volunteer-role picture img {
+    max-height: 350px;
+  }
+
+  /* Side-by-Side Elevated Cards on Desktop */
+  #adoption-process ol,
+  #foster-program ul,
+  #volunteer-role ul {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+
+  #adoption-process ol li,
+  #foster-program ul li,
+  #volunteer-role ul li {
+    flex: 1;
+    padding: 3rem 1.25rem 1.35rem 1.25rem;
+    text-align: center;
+  }
+
+  /* Center the numbered step badge & checkmark badge at the top of each card */
+  #adoption-process ol li::before,
+  #foster-program ul li::before,
+  #volunteer-role ul li::before {
+    left: 50%;
+    top: 1rem;
+    transform: translateX(-50%);
+  }
+
+  /* Slightly tighten images so the 3-card row + button fit comfortably in 100vh */
+  #foster-program picture img,
+  #volunteer-role picture img {
+    max-height: 290px;
+  }
+
   nav ul {
     gap: 1.25rem;
   }
@@ -503,7 +854,7 @@ footer address {
   }
 
   main {
-    padding: 2.5rem 1.5rem;
+    padding: 0 1.5rem 2.5rem 1.5rem;
   }
 
   section {
