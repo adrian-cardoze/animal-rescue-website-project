@@ -499,18 +499,6 @@ figcaption {
 }
 
 /* 2. Foster & Volunteer Benefit Cards */
-#foster-program ul,
-#volunteer-role ul {
-  list-style: none;
-  padding: 0;
-  max-width: var(--max-width);
-  width: 100%;
-  margin: 0 auto 1.5rem auto;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
 #foster-program ul li,
 #volunteer-role ul li {
   position: relative;
@@ -672,13 +660,233 @@ main:has(#volunteer-role) {
   padding-bottom: 0;
 }
 
-/* Services Page Images */
-#foster-program picture img,
-#volunteer-role picture img {
-  margin-bottom: 1.25rem;
-  max-height: 360px;
-  object-fit: cover;
+/* ABOUT PAGE */
+/* Full-Bleed Breakout Helper for About Sections */
+#hero.about-hero,
+#organization-story,
+#core-values,
+#partner-acknowledgments {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+}
+
+/* Only snap to full-screen stops (Header handles Screen 1) */
+#core-values,
+#partner-acknowledgments {
+  scroll-snap-align: start;
+}
+
+/* 1. About Hero Banner (Compact & Flush Below Navbar) */
+#hero.about-hero {
+  margin-top: 0;
+  padding: 1.25rem 1.25rem 0.75rem 1.25rem;
+  background: linear-gradient(to bottom, var(--primary-teal) 0%, #143e37 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#hero.about-hero h1 {
+  font-size: 1.75rem;
+  margin-top: 0;
+  margin-bottom: 0.25rem;
+}
+
+#hero.about-hero p {
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+/* 2. Organization Story (Fills Screen 1 Above the Fold With Nav & Hero) */
+#organization-story {
+  margin-top: -2rem; /* Pulls flush against the bottom of the hero */
+  min-height: calc(100vh - 220px);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  color: var(--white);
+}
+
+/* Stretch the HTML <video> edge-to-edge behind the text */
+#organization-story video {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Dark teal tint overlay over the video for crisp readability */
+#organization-story::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(20, 62, 55, 0.74);
+  z-index: 1;
+}
+
+/* Bring all headings, story paragraphs, and the audio player above the video */
+#organization-story h2,
+#organization-story h3,
+#organization-story p,
+#organization-story > div {
+  position: relative;
+  z-index: 2;
+  color: var(--white);
+}
+
+#organization-story h2 {
+  margin-top: 0;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+#organization-story h3 {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.15rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+#organization-story p {
+  max-width: 72ch;
+  margin: 0 auto 0.9rem auto;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+#organization-story > div {
+  width: 100%;
+  max-width: 440px;
+  margin: 0.25rem auto 0 auto;
+}
+
+#organization-story audio {
+  width: 100%;
+  height: 42px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* 3. Core Values & Community Partners (Each = 100vh Full Screen) */
+#core-values,
+#partner-acknowledgments {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+#core-values {
+  background-color: var(--bg-cream);
+}
+
+#partner-acknowledgments {
+  background-color: var(--white);
+  margin-bottom: 0;
+}
+
+#partner-acknowledgments p {
+  max-width: 70ch;
+  margin: 0 auto 1.5rem auto;
+}
+
+/* Elevated Card Lists for Core Values & Community Partners */
+#core-values ul,
+#partner-acknowledgments ul {
+  list-style: none;
+  padding: 0;
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0.5rem auto 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#core-values ul li,
+#partner-acknowledgments ul li {
+  position: relative;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 3rem 1.35rem 1.35rem 1.35rem;
+  margin-bottom: 0;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#core-values ul li {
+  background-color: var(--white);
+  border-top: 4px solid var(--primary-teal);
+}
+
+#partner-acknowledgments ul li {
+  background-color: var(--bg-cream);
+  border-top: 4px solid var(--accent-orange);
+}
+
+#core-values ul li:hover,
+#partner-acknowledgments ul li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Top Circular Icon Badges */
+#core-values ul li::before,
+#partner-acknowledgments ul li::before {
+  position: absolute;
+  top: 0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#core-values ul li::before {
+  content: "♥";
+  background-color: rgba(29, 92, 82, 0.12);
+  color: var(--primary-teal);
+}
+
+#partner-acknowledgments ul li::before {
+  content: "★";
+  background-color: rgba(217, 107, 39, 0.14);
+  color: var(--accent-orange);
+}
+
+/* Keep Partner section flush before footer */
+main:has(#partner-acknowledgments) {
+  padding-bottom: 0;
 }
 
 /* About Page Audio & Video */
@@ -872,11 +1080,6 @@ footer > div:last-child {
     padding: 2.5rem 2rem;
   }
 
-  #foster-program picture img,
-  #volunteer-role picture img {
-    max-height: 350px;
-  }
-
   /* Side-by-Side Elevated Cards on Desktop */
   #adoption-process ol,
   #foster-program ul,
@@ -894,7 +1097,7 @@ footer > div:last-child {
     text-align: center;
   }
 
-  /* Center the numbered step badge & checkmark badge at the top of each card */
+  /* Center the numbered step badge & check-mark badge at the top of each card */
   #adoption-process ol li::before,
   #foster-program ul li::before,
   #volunteer-role ul li::before {
@@ -998,5 +1201,90 @@ footer > div:last-child {
     border-top: 1px solid rgba(255, 255, 255, 0.25);
     padding-top: 1.25rem;
     margin-top: 1.5rem;
+  }
+
+  /* About Page Desktop Full-Screen Proportions & 2x2 Card Grids */
+  #hero.about-hero {
+    min-height: 100px;
+    padding: 1.25rem 2rem 0.75rem 2rem;
+    background: linear-gradient(to bottom, var(--primary-teal) 0%, #143e37 100%);
+  }
+
+  #hero.about-hero h1 {
+    font-size: 2rem;
+  }
+
+  /* 2. Organization Story (Natural-Scale Centered Video Blended Into Teal Background) */
+  #organization-story {
+    margin-top: -2rem;
+    min-height: calc(100vh - 195px);
+    position: relative;
+    overflow: hidden;
+    border-top: none;
+    border-bottom: none;
+    background-color: #143e37;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 2rem;
+    color: var(--white);
+  }
+
+  /* Keep the video at a natural, un-zoomed scale on its own GPU layer */
+  #organization-story video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translate3d(-50%, -50%, 0);
+    will-change: transform, opacity;
+    transition: opacity 0.6s ease;
+    width: 100%;
+    max-width: var(--max-width);
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Green tint matching index.html hero + soft top & side edge feathering */
+  #organization-story::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, #143e37 0%, rgba(20, 62, 55, 0) 18%),
+      linear-gradient(to right, #143e37 0%, rgba(20, 62, 55, 0) 18%, rgba(20, 62, 55, 0) 82%, #143e37 100%),
+      linear-gradient(rgba(20, 62, 55, 0.7), rgba(20, 62, 55, 0.7));
+    z-index: 1;
+  }
+
+  #core-values,
+  #partner-acknowledgments {
+    min-height: 100vh;
+    padding: 2.5rem 2rem;
+  }
+
+  /* 2x2 Elevated Card Grid for 4-Item Lists */
+  #core-values ul,
+  #partner-acknowledgments ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  #core-values ul li,
+  #partner-acknowledgments ul li {
+    flex: 1 1 calc(50% - 1.25rem);
+    max-width: 460px;
   }
 }
