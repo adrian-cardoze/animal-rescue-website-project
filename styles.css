@@ -1,31 +1,34 @@
-/* DESIGN VARIABLES */
+/* Design Variables */
 :root {
-  /* Color Palette (4 Main Colors) */
-  --primary-teal: #1e5f54;     /* Trustworthy, grounded brand color */
-  --accent-orange: #d96b27;    /* Warm, action-oriented CTA color */
-  --bg-cream: #faf8f5;         /* Soft, welcoming page background */
-  --text-charcoal: #2b2d2f;    /* High-contrast readable body text */
+  --primary-teal: #1e5f54;
+  --accent-orange: #d96b27;
+  --bg-cream: #faf8f5;
+  --text-charcoal: #2b2d2f;
   --white: #ffffff;
   --border-light: #dcd7ce;
 
-  /* Typography (2 Font Families) */
   --font-heading: 'Merriweather', Georgia, serif;
   --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Spacing & Layout */
   --max-width: 1100px;
   --radius: 8px;
 }
 
+/* Base Reset & Page Setup */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html{
-    scroll-behavior: smooth;
-    scroll-snap-type: y mandatory;
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+html:has(.contact-hero) {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
 }
 
 body {
@@ -45,8 +48,11 @@ video {
   border-radius: var(--radius);
 }
 
-/* TYPOGRAPHY & VISUAL HIERARCHY */
-h1, h2, h3, h4 {
+/* Typography & Links */
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-heading);
   color: var(--primary-teal);
   line-height: 1.25;
@@ -73,7 +79,8 @@ p {
   margin-bottom: 1rem;
 }
 
-ul, ol {
+ul,
+ol {
   margin-bottom: 1.25rem;
   padding-left: 1.5rem;
 }
@@ -93,31 +100,44 @@ a:focus {
   color: var(--accent-orange);
 }
 
-/* HEADER & NAVIGATION (Mobile-First Flexbox) */
+/* Header & Floating Navigation (Centered on Mobile, Horizontal on Desktop) */
 header {
-  background-color: var(--white);
-  border-bottom: 3px solid var(--primary-teal);
-  padding: 0.65rem 1rem;
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  min-height: 145px;
+  z-index: 10;
+  background-color: transparent;
+  border-bottom: none;
+  padding: 1rem 1rem 0.5rem 1rem;
   display: flex;
+  justify-content: center;
   align-items: center;
   scroll-snap-align: start;
 }
 
 #logo-nav {
+  width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  gap: 0.65rem;
 }
 
 #logo-nav img {
-  width: 65px;
+  width: 85px;
   height: auto;
-  border-radius: 0;
+  background-color: rgba(255, 255, 255, 0.94);
+  padding: 0.4rem;
+  border-radius: var(--radius);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
 }
 
 nav ul {
@@ -133,7 +153,8 @@ nav ul {
 nav a {
   display: inline-block;
   text-decoration: none;
-  color: var(--primary-teal);
+  color: var(--white);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
   padding: 0.4rem 0.85rem;
   border-radius: var(--radius);
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -141,11 +162,11 @@ nav a {
 
 nav a:hover,
 nav a:focus {
-  background-color: var(--primary-teal);
+  background-color: rgba(255, 255, 255, 0.2);
   color: var(--white);
 }
 
-/* MAIN CONTENT & SECTIONS */
+/* Main Layout & Shared Sections */
 main {
   max-width: var(--max-width);
   margin: 0 auto;
@@ -155,6 +176,12 @@ main {
   gap: 2rem;
 }
 
+main:has(#volunteer-role),
+main:has(#partner-acknowledgments),
+main:has(#service-area-hours) {
+  padding-bottom: 0;
+}
+
 section {
   background-color: var(--white);
   padding: 1.5rem;
@@ -162,7 +189,31 @@ section {
   border: 1px solid var(--border-light);
 }
 
-/* Hero Banner */
+/* Full-Bleed Breakout Utility */
+#hero.home-hero,
+#hero.services-hero,
+#adoption-process,
+.pet-spotlight,
+#foster-program,
+#volunteer-role,
+#hero.about-hero,
+#organization-story,
+#core-values,
+#partner-acknowledgments,
+#hero.contact-hero,
+#service-area-hours {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+}
+
+/* Shared Hero Styling & Mobile Header Clearance */
 #hero {
   background-color: var(--primary-teal);
   color: var(--white);
@@ -172,7 +223,7 @@ section {
 
 #hero h1 {
   color: var(--white);
-  margin-top: 1rem;
+  margin-top: 0;
 }
 
 #hero p {
@@ -188,82 +239,57 @@ section {
   object-fit: cover;
 }
 
-#hero.home-hero {
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
+#hero.home-hero,
+#hero.services-hero,
+#hero.about-hero,
+#hero.contact-hero {
   margin-top: 0;
-  border-radius: 0;
-  overflow: hidden;
-  background-image: none;
-
-  min-height: calc(100vh - 135px);
+  padding-top: 170px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 2rem 1.5rem;
 }
 
-#hero.home-hero picture,
-#hero.home-hero picture img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  max-height: none;
-  object-fit: cover;
-  object-position: center 20%;
-  border-radius: 0;
-  z-index: 0;
-}
-
-#hero.home-hero::after {
+/* Subpage Nav-to-Hero Divider (Services, About & Contact Only) */
+#hero.services-hero::before,
+#hero.about-hero::before,
+#hero.contact-hero::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background-color: rgba(20, 62, 55, 0.7);
-  z-index: 1;
+  top: 155px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90%, var(--max-width));
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.25);
 }
 
-/* Bring the h1, p, and button directly above the overlay (works with or without .hero-content) */
-#hero.home-hero h1,
-#hero.home-hero p,
-#hero.home-hero .btn {
-  position: relative;
-  z-index: 2;
+#hero.services-hero,
+#hero.about-hero,
+#hero.contact-hero {
+  min-height: 265px;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  padding-bottom: 1.5rem;
 }
 
-#hero.home-hero h1 {
-  max-width: 720px;
-  margin-top: 0;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+#hero.services-hero h1,
+#hero.about-hero h1,
+#hero.contact-hero h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.25rem;
 }
 
-#hero.home-hero p {
-  max-width: 65ch;
-  font-size: 1.1rem;
-  margin-bottom: 1.5rem;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+#hero.services-hero p,
+#hero.about-hero p,
+#hero.contact-hero p {
+  font-size: 0.95rem;
+  margin-bottom: 0;
 }
 
-#hero.home-hero h1 {
-  margin-top: 0;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-}
-
-#hero.home-hero p {
-  font-size: 1.1rem;
-  margin-bottom: 1.5rem;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-}
-
-/* BUTTONS & CALL TO ACTION */
+/* Buttons */
 .btn,
 button[type="submit"] {
   display: inline-block;
@@ -290,8 +316,56 @@ button[type="submit"]:focus {
   transform: translateY(-1px);
 }
 
-/* PAGE-SPECIFIC COMPONENTS (Stats, Spotlights, Media) */
-/* Home Page Impact Stats & How You Can Help */
+/* Home Page */
+#hero.home-hero {
+  min-height: 100vh;
+  overflow: hidden;
+  background-image: none;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+#hero.home-hero picture,
+#hero.home-hero picture img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 0;
+  z-index: 0;
+}
+
+#hero.home-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(20, 62, 55, 0.7);
+  z-index: 1;
+}
+
+#hero.home-hero h1,
+#hero.home-hero p,
+#hero.home-hero .btn {
+  position: relative;
+  z-index: 2;
+}
+
+#hero.home-hero h1 {
+  max-width: 720px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+#hero.home-hero p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
 #impact-stats,
 #how-to-help {
   text-align: center;
@@ -303,8 +377,8 @@ button[type="submit"]:focus {
 }
 
 #impact-stats {
-    scroll-snap-align: start;
-    scroll-margin-top: 0.75rem;
+  scroll-snap-align: start;
+  scroll-margin-top: 0.75rem;
 }
 
 #impact-stats ul {
@@ -336,7 +410,6 @@ button[type="submit"]:focus {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
 }
 
-/* Circular Accent Badge at the Top of Each Impact Card */
 #impact-stats li::before {
   content: "★";
   position: absolute;
@@ -360,7 +433,7 @@ button[type="submit"]:focus {
   margin: 0.75rem auto 1.25rem auto;
 }
 
-/* Figures & Pet Spotlights */
+/* Figures & Media */
 figure {
   margin: 1rem 0;
   background-color: var(--bg-cream);
@@ -380,75 +453,66 @@ figcaption {
   color: var(--text-charcoal);
 }
 
-/* SERVICE PAGE FULL-VIEWPORT SECTIONS */
+video {
+  margin: 1rem 0;
+  background-color: #000;
+}
 
-/* Full-Bleed Breakout Helper for Services Sections */
-#hero.services-hero,
-#adoption-process,
+audio {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* Services Page */
 .pet-spotlight,
 #foster-program,
 #volunteer-role {
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-  border-radius: 0;
-  border-left: none;
-  border-right: none;
-}
-
-/* Only snap to full-screen stops (Header handles Screen 1) */
-.pet-spotlight,
-#foster-program,
-#volunteer-role {
-    scroll-snap-align: start;
-}
-/* 1. Services Hero Banner (Compact & Flush Below Navbar) */
-#hero.services-hero {
-  margin-top: 0;
-  padding: 1rem 1.25rem;
+  scroll-snap-align: start;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
+  padding: 2.5rem 1.5rem;
 }
 
-#hero.services-hero h1 {
-  font-size: 1.75rem;
-  margin-top: 0;
-  margin-bottom: 0.25rem;
+.pet-spotlight,
+#volunteer-role {
+  background-color: var(--bg-cream);
 }
 
-#hero.services-hero p {
-  font-size: 0.95rem;
+#foster-program {
+  background-color: var(--white);
+}
+
+#volunteer-role {
   margin-bottom: 0;
 }
 
-/* 2. Adoption Process (Fits Completely Above the Fold With Nav & Hero) */
 #adoption-process {
-  margin-top: -2rem; /* Pulls flush against the bottom of the hero */
-  min-height: calc(100vh - 220px);
+  margin-top: -2rem;
+  min-height: calc(100vh - 265px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 1.25rem 1.25rem;
+  padding: 1.5rem 1.25rem;
 }
 
 #adoption-process h2 {
   margin-bottom: 0.5rem;
 }
 
-#adoption-process p {
-  max-width: 720px;
-  margin: 0 auto 0.85rem auto;
+#adoption-process p,
+.pet-spotlight p,
+#foster-program p,
+#volunteer-role p {
+  max-width: 68ch;
+  margin: 0 auto 1.25rem auto;
 }
 
-/* 1. Adoption Process Step Cards */
 #adoption-process ol {
   list-style: none;
   counter-reset: step-counter;
@@ -463,6 +527,7 @@ figcaption {
 
 #adoption-process ol li {
   counter-increment: step-counter;
+  position: relative;
   background-color: var(--bg-cream);
   border: 1px solid var(--border-light);
   border-top: 4px solid var(--primary-teal);
@@ -470,12 +535,13 @@ figcaption {
   padding: 1.25rem 1.25rem 1.25rem 3.5rem;
   margin-bottom: 0;
   text-align: left;
-  position: relative;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-#adoption-process ol li:hover {
+#adoption-process ol li:hover,
+#foster-program ul li:hover,
+#volunteer-role ul li:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
 }
@@ -498,38 +564,42 @@ figcaption {
   justify-content: center;
 }
 
-/* 2. Foster & Volunteer Benefit Cards */
+#foster-program ul,
+#volunteer-role ul {
+  list-style: none;
+  padding: 0;
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto 1.5rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
 #foster-program ul li,
 #volunteer-role ul li {
   position: relative;
   background-color: var(--white);
   border: 1px solid var(--border-light);
-  border-top: 4px solid var(--accent-orange);
+  border-left: 4px solid var(--accent-orange);
   border-radius: var(--radius);
-  padding: 1.25rem 1.25rem 1.25rem 2.75rem;
+  padding: 1rem 1.25rem 1rem 2.75rem;
   margin-bottom: 0;
   text-align: left;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Keep Foster cards cream so they pop against the white Foster section */
 #foster-program ul li {
   background-color: var(--bg-cream);
-}
-
-#foster-program ul li:hover,
-#volunteer-role ul li:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
 }
 
 #foster-program ul li::before,
 #volunteer-role ul li::before {
   content: "✓";
   position: absolute;
-  left: 1rem;
-  top: 1.15rem;
+  left: 0.9rem;
+  top: 1.05rem;
   width: 1.35rem;
   height: 1.35rem;
   background-color: rgba(217, 107, 39, 0.14);
@@ -542,77 +612,6 @@ figcaption {
   justify-content: center;
 }
 
-/* 3. Pet Spotlight, Foster Program & Volunteer Role (Each = 100vh Full Screen) */
-.pet-spotlight,
-#foster-program,
-#volunteer-role {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 2.5rem 1.5rem;
-}
-
-.pet-spotlight,
-#volunteer-role {
-  background-color: var(--bg-cream);
-}
-
-#foster-program {
-  background-color: var(--white);
-}
-
-.pet-spotlight p,
-#foster-program p,
-#volunteer-role p {
-  max-width: 68ch;
-  margin: 0 auto 1.25rem auto;
-}
-
-/* Professional Styled Bullet Cards for Foster & Volunteer Lists */
-#foster-program ul,
-#volunteer-role ul {
-  list-style: none;
-  padding: 0;
-  max-width: 760px;
-  width: 100%;
-  margin: 0 auto 1.5rem auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  text-align: left;
-}
-
-#foster-program ul li,
-#volunteer-role ul li {
-  position: relative;
-  background-color: var(--white);
-  border: 1px solid var(--border-light);
-  border-left: 4px solid var(--accent-orange);
-  border-radius: var(--radius);
-  padding: 0.85rem 1.15rem 0.85rem 2.25rem;
-  margin-bottom: 0;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-}
-
-/* Give Foster list items subtle cream cards so they stand out on the white section */
-#foster-program ul li {
-  background-color: var(--bg-cream);
-}
-
-#foster-program ul li::before,
-#volunteer-role ul li::before {
-  content: "✓";
-  position: absolute;
-  left: 0.85rem;
-  top: 0.85rem;
-  color: var(--accent-orange);
-  font-weight: 700;
-}
-
-/* Uncropped, Natural-Proportion Photos */
 .pet-spotlight figure {
   max-width: 500px;
   width: 100%;
@@ -643,7 +642,6 @@ figcaption {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
 }
 
-/* Center all CTA buttons */
 #adoption-process .btn,
 #foster-program .btn,
 #volunteer-role .btn {
@@ -651,67 +649,19 @@ figcaption {
   margin: 0.25rem auto 0 auto;
 }
 
-/* Keep Volunteer section full-screen before the footer */
-#volunteer-role {
-  margin-bottom: 0;
-}
-
-main:has(#volunteer-role) {
-  padding-bottom: 0;
-}
-
-/* ABOUT PAGE */
-/* Full-Bleed Breakout Helper for About Sections */
-#hero.about-hero,
-#organization-story,
-#core-values,
-#partner-acknowledgments {
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-  border-radius: 0;
-  border-left: none;
-  border-right: none;
-}
-
-/* Only snap to full-screen stops (Header handles Screen 1) */
-#core-values,
-#partner-acknowledgments {
-  scroll-snap-align: start;
-}
-
-/* 1. About Hero Banner (Compact & Flush Below Navbar) */
+/* About Page */
 #hero.about-hero {
-  margin-top: 0;
-  padding: 1.25rem 1.25rem 0.75rem 1.25rem;
   background: linear-gradient(to bottom, var(--primary-teal) 0%, #143e37 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
 }
 
-#hero.about-hero h1 {
-  font-size: 1.75rem;
-  margin-top: 0;
-  margin-bottom: 0.25rem;
-}
-
-#hero.about-hero p {
-  font-size: 0.95rem;
-  margin-bottom: 0;
-}
-
-/* 2. Organization Story (Fills Screen 1 Above the Fold With Nav & Hero) */
 #organization-story {
-  margin-top: -2rem; /* Pulls flush against the bottom of the hero */
-  min-height: calc(100vh - 220px);
+  margin-top: -2rem;
+  min-height: calc(100vh - 265px);
   position: relative;
   overflow: hidden;
+  border-top: none;
+  border-bottom: none;
+  background-color: #143e37;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -721,16 +671,21 @@ main:has(#volunteer-role) {
   color: var(--white);
 }
 
-/* Stretch the HTML <video> edge-to-edge behind the text */
 #organization-story video {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translate3d(-50%, -50%, 0);
+  will-change: transform, opacity;
+  transition: opacity 0.6s ease;
   width: 100%;
+  max-width: var(--max-width);
   height: 100%;
-  max-width: none;
   max-height: none;
   object-fit: cover;
+  object-position: center 20%;
   border-radius: 0;
   box-shadow: none;
   margin: 0;
@@ -738,16 +693,17 @@ main:has(#volunteer-role) {
   pointer-events: none;
 }
 
-/* Dark teal tint overlay over the video for crisp readability */
 #organization-story::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-color: rgba(20, 62, 55, 0.74);
+  background:
+    linear-gradient(to bottom, #143e37 0%, rgba(20, 62, 55, 0) 18%),
+    linear-gradient(to right, #143e37 0%, rgba(20, 62, 55, 0) 18%, rgba(20, 62, 55, 0) 82%, #143e37 100%),
+    linear-gradient(rgba(20, 62, 55, 0.7), rgba(20, 62, 55, 0.7));
   z-index: 1;
 }
 
-/* Bring all headings, story paragraphs, and the audio player above the video */
 #organization-story h2,
 #organization-story h3,
 #organization-story p,
@@ -788,9 +744,9 @@ main:has(#volunteer-role) {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
-/* 3. Core Values & Community Partners (Each = 100vh Full Screen) */
 #core-values,
 #partner-acknowledgments {
+  scroll-snap-align: start;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -814,7 +770,6 @@ main:has(#volunteer-role) {
   margin: 0 auto 1.5rem auto;
 }
 
-/* Elevated Card Lists for Core Values & Community Partners */
 #core-values ul,
 #partner-acknowledgments ul {
   list-style: none;
@@ -834,7 +789,6 @@ main:has(#volunteer-role) {
   border-radius: var(--radius);
   padding: 3rem 1.35rem 1.35rem 1.35rem;
   margin-bottom: 0;
-  text-align: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -855,7 +809,6 @@ main:has(#volunteer-role) {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
 }
 
-/* Top Circular Icon Badges */
 #core-values ul li::before,
 #partner-acknowledgments ul li::before {
   position: absolute;
@@ -884,23 +837,7 @@ main:has(#volunteer-role) {
   color: var(--accent-orange);
 }
 
-/* Keep Partner section flush before footer */
-main:has(#partner-acknowledgments) {
-  padding-bottom: 0;
-}
-
-/* About Page Audio & Video */
-video {
-  margin: 1rem 0;
-  background-color: #000;
-}
-
-audio {
-  width: 100%;
-  margin-top: 0.5rem;
-}
-
-/* CONTACT FORM STYLING */
+/* Contact Page & Form */
 form {
   display: flex;
   flex-direction: column;
@@ -958,7 +895,6 @@ textarea:focus {
   border-color: var(--primary-teal);
 }
 
-/* Keep checkboxes inline with their labels */
 input[type="checkbox"] {
   width: 1.1rem;
   height: 1.1rem;
@@ -972,7 +908,128 @@ input[type="checkbox"] + label {
   font-weight: 400;
 }
 
-/* FOOTER (Mobile-Fist Flexbox) */
+section[aria-labelledby="form-heading"] {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+}
+
+section[aria-labelledby="form-heading"] > p {
+  max-width: 68ch;
+  margin: 0 auto 1.5rem auto;
+}
+
+section[aria-labelledby="form-heading"] form {
+  text-align: left;
+}
+
+section[aria-labelledby="form-heading"] form > div:last-child {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+section[aria-labelledby="form-heading"] figure {
+  max-width: 560px;
+  margin: 2rem auto 0.5rem auto;
+  background-color: var(--bg-cream);
+  scroll-snap-align: start;
+}
+
+section[aria-labelledby="form-heading"] figure img {
+  max-height: 300px;
+  width: auto;
+  object-fit: contain;
+}
+
+#service-area-hours {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background-color: var(--white);
+  border-bottom: none;
+  margin-bottom: 0;
+  min-height: 100vh;
+  text-align: center;
+  padding: 2.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#service-area-hours > p {
+  max-width: 68ch;
+  margin: 0 auto 1.5rem auto;
+}
+
+#service-area-hours ul {
+  list-style: none;
+  padding: 0;
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0.75rem auto 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#service-area-hours ul li {
+  position: relative;
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--primary-teal);
+  border-radius: var(--radius);
+  padding: 2.75rem 1.25rem 1.35rem 1.25rem;
+  margin-bottom: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#service-area-hours ul li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+#service-area-hours ul li::before {
+  content: "🕒";
+  position: absolute;
+  top: 0.85rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.75rem;
+  height: 1.75rem;
+  background-color: rgba(30, 95, 84, 0.12);
+  font-size: 0.85rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Unified Card Headers & Alignment Across All Pages */
+#adoption-process ol li strong,
+#foster-program ul li strong,
+#volunteer-role ul li strong,
+#core-values ul li strong,
+#partner-acknowledgments ul li strong,
+#service-area-hours ul li strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: var(--primary-teal);
+  margin-bottom: 0.4rem;
+}
+
+#core-values ul li,
+#partner-acknowledgments ul li,
+#service-area-hours ul li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+}
+
+/* Footer */
 footer {
   background-color: var(--primary-teal);
   color: var(--white);
@@ -1032,273 +1089,8 @@ footer > div:last-child {
   padding-top: 1rem;
 }
 
-/* CONTACT PAGE */
-/* Disable forced scroll-snapping on Contact so tall form fields scroll smoothly */
-html:has(.contact-hero) {
-  scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
-}
-
-section[aria-labelledby="form-heading"],
-#service-are-hours {
-  scroll-snap-align: start;
-}
-
-#service-area-hours {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
-
-/* Full-Bleed Breakout Helper for Contact Hero & Service Area */
-#hero.contact-hero,
-#service-area-hours {
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-  border-radius: 0;
-  border-left: none;
-  border-right: none;
-}
-
-/* 1. Compact Full-Bleed Contact Hero Banner (Matches Services & About) */
-#hero.contact-hero {
-  margin-top: 0;
-  padding: 1.15rem 1.25rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-#hero.contact-hero h1 {
-  font-size: 1.75rem;
-  margin-top: 0;
-  margin-bottom: 0.25rem;
-}
-
-#hero.contact-hero p {
-  font-size: 0.95rem;
-  margin-bottom: 0;
-}
-
-/* 2. Contact Form Card Container */
-section[aria-labelledby="form-heading"] {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-  padding: 1.75rem 1.25rem;
-  text-align: center; /* Centers the H2 title and intro text */
-}
-
-section[aria-labelledby="form-heading"] > p {
-  max-width: 68ch;
-  margin: 0 auto 1.5rem auto;
-}
-
-/* Keep form labels and inputs clean left-aligned while centering the submit button */
-section[aria-labelledby="form-heading"] form {
-  text-align: left;
-}
-
-section[aria-labelledby="form-heading"] form > div:last-child {
-  text-align: center;
-  margin-bottom: 1rem;
-}
-
-/* Add clean spacing between the submit button and the volunteer image card */
-section[aria-labelledby="form-heading"] figure {
-  max-width: 560px;
-  margin: 2rem auto 0.5rem auto;
-  background-color: var(--bg-cream);
-}
-
-section[aria-labelledby="form-heading"] figure img {
-  max-height: 300px;
-  width: auto;
-  object-fit: contain;
-}
-
-/* 3. Service Area & Office Hours (Full-Bleed Flush Above Footer) */
-#service-area-hours {
-  background-color: var(--white);
-  border-bottom: none;
-  margin-bottom: 0;
-  min-height: 100vh;
-  text-align: center;
-  padding: 2.75rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-#service-area-hours > p {
-  max-width: 68ch;
-  margin: 0 auto 1.5rem auto;
-}
-
-#service-area-hours ul {
-  list-style: none;
-  padding: 0;
-  max-width: var(--max-width);
-  width: 100%;
-  margin: 0.75rem auto 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-#service-area-hours ul li {
-  position: relative;
-  background-color: var(--bg-cream);
-  border: 1px solid var(--border-light);
-  border-top: 4px solid var(--primary-teal);
-  border-radius: var(--radius);
-  padding: 2.75rem 1.25rem 1.25rem 1.25rem;
-  margin-bottom: 0;
-  text-align: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-#service-area-hours ul li:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
-}
-
-#service-area-hours ul li::before {
-  content: "🕒";
-  position: absolute;
-  top: 0.85rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 1.75rem;
-  height: 1.75rem;
-  background-color: rgba(30, 95, 84, 0.12);
-  font-size: 0.85rem;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Keep Service Area & Hours flush before footer */
-main:has(#service-area-hours) {
-  padding-bottom: 0;
-}
-
-/* UNIFIED CARD CONTENT */
-/* Stack the bold lead-in title cleanly above the description in every card */
-#adoption-process ol li strong,
-#foster-program ul li strong,
-#volunteer-role ul li strong,
-#core-values ul li strong,
-#partner-acknowledgments ul li strong,
-#service-area-hours ul li strong {
-  display: block;
-  font-family: var(--font-heading);
-  font-size: 1.05rem;
-  color: var(--primary-teal);
-  margin-bottom: 0.4rem;
-}
-
-/* Center card content vertically & horizontally on Services, About & Contact */
-#core-values ul li,
-#partner-acknowledgments ul li,
-#service-area-hours ul li {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  text-align: center;
-}
-
-/* RESPONSIVE MEDIA (Tablets & Desktops 768px and up) */
+/* Desktop & Tablet Layout (768px and up) */
 @media (min-width: 768px) {
-  /* Horizontal Header Navigation */
-  header {
-    padding: 0.65rem 1.5rem;
-    height: 95px;
-  }
-
-  #logo-nav {
-    width: 100%;
-    flex-direction: row;
-    justify-content: space-between;
-  }
-
-  /* Swap to Large Hero Image on Tablet/Desktop */
-  #hero.home-hero {
-    background-image: none;
-    min-height: calc(100vh - 95px);
-    padding: 2.5rem 2rem;
-    margin-top: 0;
-  }
-
-  #hero.home-hero p {
-    font-size: 1.15rem;
-  }
-
-  /* Services Page Desktop Full-Screen Proportions */
-  #hero.services-hero {
-    min-height: 105px;
-    padding: 1rem 2rem;
-  }
-
-  #hero.services-hero h1 {
-    font-size: 2rem;
-  }
-
-  #adoption-process {
-    min-height: calc(100vh - 190px);
-    padding: 1.5rem 2rem;
-  }
-
-  .pet-spotlight,
-  #foster-program,
-  #volunteer-role {
-    min-height: 100vh;
-    padding: 2.5rem 2rem;
-  }
-
-  /* Side-by-Side Elevated Cards on Desktop */
-  #adoption-process ol,
-  #foster-program ul,
-  #volunteer-role ul {
-    flex-direction: row;
-    align-items: stretch;
-    gap: 1.25rem;
-  }
-
-  #adoption-process ol li,
-  #foster-program ul li,
-  #volunteer-role ul li {
-    flex: 1;
-    padding: 3rem 1.25rem 1.35rem 1.25rem;
-    text-align: center;
-  }
-
-  /* Center the numbered step badge & check-mark badge at the top of each card */
-  #adoption-process ol li::before,
-  #foster-program ul li::before,
-  #volunteer-role ul li::before {
-    left: 50%;
-    top: 1rem;
-    transform: translateX(-50%);
-  }
-
-  /* Slightly tighten images so the 3-card row + button fit comfortably in 100vh */
-  #foster-program picture img,
-  #volunteer-role picture img {
-    max-height: 290px;
-  }
-
-  nav ul {
-    gap: 1.25rem;
-  }
-
-  /* Larger Hero Heading & Generous Section Padding */
   h1 {
     font-size: 2.5rem;
   }
@@ -1311,7 +1103,67 @@ main:has(#service-area-hours) {
     padding: 2.25rem;
   }
 
-  /* Exact 100vh Combined Height for Both Sections on Desktop */
+  /* Desktop Horizontal Header: Logo on Left, Nav Links on Right */
+  header {
+    height: 115px;
+    padding: 0.75rem 2rem;
+  }
+
+  #logo-nav {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  #logo-nav img {
+    width: 90px;
+  }
+
+  nav ul {
+    gap: 1.25rem;
+  }
+
+  /* Heroes Flush at Top With Desktop Header Clearance */
+  #hero.home-hero,
+  #hero.services-hero,
+  #hero.about-hero,
+  #hero.contact-hero {
+    margin-top: 0;
+    padding-top: 135px;
+  }
+
+  #hero.services-hero::before,
+  #hero.about-hero::before,
+  #hero.contact-hero::before {
+    top: 115px;
+  }
+
+  #hero.services-hero,
+  #hero.about-hero,
+  #hero.contact-hero {
+    min-height: 220px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-bottom: 1.25rem;
+  }
+
+  #hero.services-hero h1,
+  #hero.about-hero h1,
+  #hero.contact-hero h1 {
+    font-size: 2rem;
+  }
+
+  /* Home Page Desktop */
+  #hero.home-hero {
+    min-height: 100vh;
+    padding-bottom: 2.5rem;
+  }
+
+  #hero.home-hero p {
+    font-size: 1.15rem;
+  }
+
   #impact-stats,
   #how-to-help {
     min-height: calc((100vh - 7rem) / 2);
@@ -1321,7 +1173,6 @@ main:has(#service-area-hours) {
     scroll-margin-top: 1rem;
   }
 
-  /* Side-by-Side Impact Cards on Home Page */
   #impact-stats ul {
     flex-direction: row;
     justify-content: space-between;
@@ -1334,119 +1185,70 @@ main:has(#service-area-hours) {
     justify-content: center;
   }
 
-  /* Multi-Column Footer Layout */
-  footer {
+  /* Services Page Desktop */
+  #adoption-process {
+    min-height: calc(100vh - 220px);
+    padding: 1.5rem 2rem;
+  }
+
+  .pet-spotlight,
+  #foster-program,
+  #volunteer-role {
+    min-height: 100vh;
+    padding: 2.5rem 2rem;
+  }
+
+  #adoption-process ol,
+  #foster-program ul,
+  #volunteer-role ul {
     flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding: 3rem 3rem 2rem 3rem;
+    align-items: stretch;
+    gap: 1.25rem;
   }
 
-  footer > div {
-    flex: 1 1 200px;
-    max-width: none;
-  }
-
-  /* 1. Left Column: Logo + Brand Text Centered */
-  footer > div:nth-child(1) {
-    order: 1;
-    align-items: center;
-    text-align: center;
-  }
-
-  footer > div:nth-child(1) img {
-    margin: 0 auto 0.5rem auto;
-  }
-
-  /* 2. Center Column: Contact Info */
-  footer > div:nth-child(3) {
-    order: 2;
-    align-items: center;
-    text-align: center;
-  }
-
-  /* 3. Right Column: Quick Links */
-  footer > div:nth-child(2) {
-    order: 3;
-    align-items: center;
-    text-align: center;
-  }
-
-  /* 4. Full-Width Bottom Row: Copyright + Divider Line Underneath Everything */
-  footer > div:last-child {
-    order: 4;
-    flex: 1 1 100%;
-    width: 100%;
-    max-width: none;
-    text-align: center;
-    border-top: 1px solid rgba(255, 255, 255, 0.25);
-    padding-top: 1.25rem;
-    margin-top: 1.5rem;
-  }
-
-  /* About Page Desktop Full-Screen Proportions & 2x2 Card Grids */
-  #hero.about-hero {
-    min-height: 100px;
-    padding: 1.25rem 2rem 0.75rem 2rem;
-    background: linear-gradient(to bottom, var(--primary-teal) 0%, #143e37 100%);
-  }
-
-  #hero.about-hero h1 {
-    font-size: 2rem;
-  }
-
-  /* 2. Organization Story (Natural-Scale Centered Video Blended Into Teal Background) */
-  #organization-story {
-    margin-top: -2rem;
-    min-height: calc(100vh - 195px);
-    position: relative;
-    overflow: hidden;
-    border-top: none;
-    border-bottom: none;
-    background-color: #143e37;
+  #adoption-process ol li,
+  #foster-program ul li,
+  #volunteer-role ul li {
+    flex: 1 1 0;
+    min-width: 0;
+    border-left: 1px solid var(--border-light);
+    border-top: 4px solid var(--accent-orange);
+    padding: 3.15rem 1.25rem 1.35rem 1.25rem;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     text-align: center;
-    padding: 2rem 2rem;
-    color: var(--white);
   }
 
-  /* Keep the video at a natural, un-zoomed scale on its own GPU layer */
-  #organization-story video {
-    position: absolute;
-    top: 50%;
+  #adoption-process ol li {
+    border-top-color: var(--primary-teal);
+  }
+
+  #adoption-process ol li::before,
+  #foster-program ul li::before,
+  #volunteer-role ul li::before {
     left: 50%;
-    right: auto;
-    bottom: auto;
-    transform: translate3d(-50%, -50%, 0);
-    will-change: transform, opacity;
-    transition: opacity 0.6s ease;
-    width: 100%;
-    max-width: var(--max-width);
-    height: 100%;
-    max-height: none;
-    object-fit: cover;
-    object-position: center 20%;
-    border-radius: 0;
-    box-shadow: none;
-    margin: 0;
-    z-index: 0;
-    pointer-events: none;
+    top: 1rem;
+    transform: translateX(-50%);
   }
 
-  /* Green tint matching index.html hero + soft top & side edge feathering */
-  #organization-story::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(to bottom, #143e37 0%, rgba(20, 62, 55, 0) 18%),
-      linear-gradient(to right, #143e37 0%, rgba(20, 62, 55, 0) 18%, rgba(20, 62, 55, 0) 82%, #143e37 100%),
-      linear-gradient(rgba(20, 62, 55, 0.7), rgba(20, 62, 55, 0.7));
-    z-index: 1;
+  #volunteer-role ul li strong {
+    min-height: 2.6em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #foster-program picture img,
+  #volunteer-role picture img {
+    max-height: 290px;
+  }
+
+  /* About Page Desktop */
+  #organization-story {
+    min-height: calc(100vh - 220px);
+    padding: 2rem;
   }
 
   #core-values,
@@ -1455,7 +1257,6 @@ main:has(#service-area-hours) {
     padding: 2.5rem 2rem;
   }
 
-  /* 2x2 Elevated Card Grid for 4-Item Lists */
   #core-values ul,
   #partner-acknowledgments ul {
     flex-direction: row;
@@ -1470,27 +1271,16 @@ main:has(#service-area-hours) {
     max-width: 460px;
   }
 
-  /* Contact Page Desktop Hero, Form & Office Hours Grid */
-  #hero.contact-hero {
-    min-height: 100px;
-    padding: 1rem 2rem;
-  }
-
-  #hero.contact-hero h1 {
-    font-size: 2rem;
-  }
-
+  /* Contact Page Desktop */
   section[aria-labelledby="form-heading"] {
     padding: 2.5rem;
   }
 
-  /* Side-by-Side Contact & Topic Fieldsets on Desktop */
   section[aria-labelledby="form-heading"] form {
     max-width: 860px;
     margin: 1.5rem auto 0 auto;
   }
 
-  /* 3-Column Elevated Office Hours Cards on Desktop */
   #service-area-hours {
     height: 100vh;
     min-height: 100vh;
@@ -1514,45 +1304,54 @@ main:has(#service-area-hours) {
   }
 
   #service-area-hours ul li {
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-/* Put each day title at the top of the card with the hours centered underneath */
-#service-area-hours ul li strong {
-  display: block;
-  font-family: var(--font-heading);
-  color: var(--primary-teal);
-  font-size: 1.05rem;
-  margin-bottom: 0.35rem;
-}
-
-/* Center content inside Services cards on desktop (where badges move to the top) */
-  #adoption-process ol li,
-  #foster-program ul li,
-  #volunteer-role ul li {
     flex: 1 1 0;
     min-width: 0;
-    padding: 3.15rem 1.25rem 1.35rem 1.25rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
+  }
+
+  /* Multi-Column Desktop Footer */
+  footer {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 3rem 3rem 2rem 3rem;
+  }
+
+  footer > div {
+    flex: 1 1 200px;
+    max-width: none;
+  }
+
+  footer > div:nth-child(1) {
+    order: 1;
     align-items: center;
     text-align: center;
   }
 
-  /* Keep description text aligned even when a card title wraps onto 2 lines */
-  #volunteer-role ul li strong {
-    min-height: 2.6em;
-    display: flex;
+  footer > div:nth-child(1) img {
+    margin: 0 auto 0.5rem auto;
+  }
+
+  footer > div:nth-child(3) {
+    order: 2;
     align-items: center;
-    justify-content: center;
+    text-align: center;
   }
 
-  /* Equal-width Office Hours cards on Contact page */
-  #service-area-hours ul li {
-    flex: 1 1 0;
-    min-width: 0;
+  footer > div:nth-child(2) {
+    order: 3;
+    align-items: center;
+    text-align: center;
   }
 
+  footer > div:last-child {
+    order: 4;
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: none;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    padding-top: 1.25rem;
+    margin-top: 1.5rem;
+  }
 }
