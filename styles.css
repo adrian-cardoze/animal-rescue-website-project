@@ -201,6 +201,7 @@ section {
 #core-values,
 #partner-acknowledgments,
 #hero.contact-hero,
+#volunteer-welcome,
 #service-area-hours {
   width: 100vw;
   position: relative;
@@ -933,10 +934,40 @@ section[aria-labelledby="form-heading"] figure {
   margin: 2rem auto 0.5rem auto;
   background-color: var(--bg-cream);
   scroll-snap-align: start;
+  scroll-margin-top: 1.5rem;
 }
 
 section[aria-labelledby="form-heading"] figure img {
   max-height: 300px;
+  width: auto;
+  object-fit: contain;
+}
+
+#volunteer-welcome {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-height: 100vh;
+  background-color: var(--bg-cream);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2.75rem 1.5rem;
+}
+
+#volunteer-welcome figure {
+  max-width: 560px;
+  width: 100%;
+  margin: 1rem auto 0 auto;
+  background-color: var(--white);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+#volunteer-welcome figure img {
+  max-height: 360px;
   width: auto;
   object-fit: contain;
 }
