@@ -28,7 +28,7 @@ html {
 
 html:has(.contact-hero) {
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
+  scroll-snap-type: y mandatory;
 }
 
 body {
@@ -924,23 +924,16 @@ section[aria-labelledby="form-heading"] form {
   text-align: left;
 }
 
-section[aria-labelledby="form-heading"] form > div:last-child {
-  text-align: center;
-  margin-bottom: 1rem;
-}
-
-section[aria-labelledby="form-heading"] figure {
-  max-width: 560px;
-  margin: 2rem auto 0.5rem auto;
-  background-color: var(--bg-cream);
+section[aria-labelledby="form-heading"] fieldset:first-of-type {
   scroll-snap-align: start;
   scroll-margin-top: 1.5rem;
 }
 
-section[aria-labelledby="form-heading"] figure img {
-  max-height: 300px;
-  width: auto;
-  object-fit: contain;
+section[aria-labelledby="form-heading"] form > div:last-child {
+  text-align: center;
+  margin-bottom: 1rem;
+  scroll-snap-align: end;
+  scroll-margin-bottom: 2.5rem;
 }
 
 #volunteer-welcome {
@@ -1071,7 +1064,7 @@ footer {
   align-items: center;
   text-align: center;
   gap: 1.5rem;
-  scroll-snap-align: start;
+  scroll-snap-align: end;
 }
 
 footer > div {
