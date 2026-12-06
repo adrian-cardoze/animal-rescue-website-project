@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <!-- Header -->
@@ -33,29 +34,42 @@
             <p>Have any questions or looking to apply for any of our services? Fill out the form below.</p>
         </section>
 
+        <!-- Interactive Opportunity & Shift Finder -->
+        <section id="opportunity-finder" aria-labelledby="finder-heading">
+            <h2 id="finder-heading">Explore Ways to Get Involved</h2>
+            <p>Filter current adoption, foster, and volunteer openings below. Selecting an opportunity saves your choice and pre-fills the contact form for you.</p>
+            <div id="opportunity-filters" class="filter-bar" role="group" aria-label="Filter opportunities by category"></div>
+            <p id="opportunity-filter-note" class="filter-note"></p>
+            <div id="selected-opportunity-banner" class="selected-banner" hidden></div>
+            <div id="opportunity-grid" class="opportunity-grid"></div>
+        </section>
+
         <!-- Volunteer or foster interest form -->
         <section aria-labelledby="form-heading">
             <h2 id="form-heading">Connect With Twin Cities Animal Rescue</h2>
             <p>Whether you're ready to foster, looking to volunteer, or simply have a question about adoption or partnerships, we’d love to hear from you. Our team responds within 48 hours.</p>
             
             <!-- Contact Information -->
-            <form action="/submit-contact" method="POST">
+            <form id="contact-form" action="#" method="get" novalidate>
                 <fieldset>
                     <legend>Your Contact Information</legend>
                     
                     <div>
                     <label for="full-name">Full Name <span aria-hidden="true">*</span></label>
                     <input type="text" id="full-name" name="full_name" required minlength="2" pattern="[A-Za-z\s\-]+" title="Please enter your full name using letters only." placeholder="Alex Taylor">
+                    <span id="error-full-name" class="field-error" aria-live="polite"></span>
                     </div>
-
+                    
                     <div>
                     <label for="email">Email Address <span aria-hidden="true">*</span></label>
                     <input type="email" id="email" name="email" required placeholder="info@example.com">
+                    <span id="error-email" class="field-error" aria-live="polite"></span>
                     </div>
 
                     <div>
                     <label for="phone">Phone Number (Format: 555-555-5555)</label>
                     <input type="tel" id="phone" name="phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Please use the format: 555-555-5555" placeholder="555-555-5555">
+                    <span id="error-phone" class="field-error" aria-live="polite"></span>
                     </div>
 
                     <div>
@@ -107,6 +121,7 @@
                     <div>
                     <label for="message">Message or Question <span aria-hidden="true">*</span></label>
                     <textarea id="message" name="message" rows="5" required minlength="10" placeholder="Write your question here—or if you're interested in fostering/volunteering, tell us a little about your home, availability, and pet experience!"></textarea>
+                    <span id="error-message" class="field-error" aria-live="polite"></span>
                     </div>
                 </fieldset>
 
@@ -133,6 +148,7 @@
                 <!-- Submit Button -->
                 <div>
                     <button type="submit">Send Message &amp; Connect</button>
+                    <p id="form-status-message" class="form-status" role="status" hidden></p>
                 </div>
             </form>
         </section>
